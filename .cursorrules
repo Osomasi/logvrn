@@ -1,0 +1,26 @@
+# Logvrn Architecture & Coding Standards
+
+## Architectural Boundaries & Domain Isolation
+- `src/core/` is pure TypeScript: zero dependencies on Fastify, PostgreSQL, ORMs, or React.
+- Domain modules (parsing, normalisation, fingerprinting, time-window correlation) must be deterministic and independently testable.
+- Domain logic accepts pure interfaces or raw primitives only — never request/response objects or database entities.
+
+## Streaming & Memory-First Constraints
+- File ingestion uses Node.js Streams or Async Iterators (`readline` on `fs.createReadStream`).
+- Never `fs.readFileSync` or whole-file `.split('\n')`. Keep auxiliary memory O(1) relative to file size.
+- Document formal time/space complexity in TSDoc for fingerprinting, windowing, and scoring.
+
+## Data Integrity & Defensive Parsing
+- Malformed lines → explicit fallback parse result (line number, raw string, failure reason); never silent drop.
+- Preserve original source context and raw lines in the normalized model.
+- Treat log messages as untrusted. Redact secrets (JWTs, passwords, private keys) during normalisation.
+
+## Quality & Property-Based Testing
+- Co-locate unit tests (`*.test.ts` next to modules).
+- Use `fast-check` for parsers and fingerprint generators (arbitrary strings, edge timestamps, missing fields, timezones).
+- Never call `Date.now()` or `Math.random()` in domain logic — inject clocks, seeds, or explicit timestamps.
+
+## TypeScript Standards
+- Strict: `noImplicitAny`, `exactOptionalPropertyTypes`, `strictNullChecks`.
+- No `as` / `any` / casting in domain code. Use discriminated unions for invalid/unknown states.
+- Prefer small, single-purpose transformation functions (Unix philosophy).

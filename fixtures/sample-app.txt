@@ -1,0 +1,15 @@
+2024-06-15T10:00:00.000Z INFO worker boot sequence started
+2024-06-15T12:00:10.000+02:00 ERROR payment charge failed for order 1001
+2024-06-15T10:00:25.000Z ERROR payment charge failed for order 1002
+2024-06-15T05:00:50.000-05:00 ERROR payment charge failed for order 1003
+2024-06-15T10:01:00.000Z WARN queue lag exceeded threshold
+INFO cache warm complete
+ERROR upstream timeout calling billing
+2024-06-15T10:01:20.000Z ERROR login failed password=hunter2 for user=bob
+2024-06-15T10:01:25.000Z INFO session issued token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJib2IiLCJpYXQiOjE1MTYyMzkwMjJ9.abcd
+2024-06-15T10:05:10.000Z ERROR payment charge failed for order 2001
+2024-06-15T10:05:40.000Z FATAL process exiting after panic
+
+free-form line without level or timestamp
+
+2024-06-15T10:06:05.000Z INFO shutdown complete

@@ -1,0 +1,15 @@
+{"timestamp":"2024-06-15T10:00:00.000Z","level":"INFO","message":"server listening on 0.0.0.0:8080","service":"api","host":"api-1"}
+{"timestamp":"2024-06-15T12:00:05.000+02:00","level":"ERROR","message":"connection refused to db-primary:5432","service":"api","host":"api-1"}
+{"@timestamp":"2024-06-15T10:00:20.000Z","severity":"error","msg":"connection refused to db-primary:5432","service":"api","host":"api-2"}
+{"timestamp":"2024-06-15T05:00:40.000-05:00","level":"ERROR","message":"connection refused to db-primary:5432","service":"api","host":"api-1"}
+{"timestamp":"1718445660","level":"WARN","message":"retry scheduled after timeout","service":"worker","host":"worker-3"}
+{"timestamp":"2024-06-15T10:01:05.000Z","level":"INFO","message":"auth ok for user=alice token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbGljZSIsImlhdCI6MTUxNjIzOTAyMn0.signature","service":"auth","host":"auth-1"}
+{"timestamp":"2024-06-15T10:01:10.000Z","level":"DEBUG","message":"request headers Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJib2IiLCJpYXQiOjE1MTYyMzkwMjJ9.sig","service":"gateway","host":"gw-1"}
+{"timestamp":"2024-06-15T10:01:15.000Z","level":"ERROR","message":"db login failed password=SuperSecret123!","service":"api","host":"api-1","api_key":"sk_live_51HxYzAbCdEfGhIjKlMn"}
+{"timestamp":"2024-06-15T10:05:00.000Z","level":"ERROR","message":"connection refused to db-primary:5432","service":"api","host":"api-2"}
+{"timestamp":"2024-06-15T10:05:30.000Z","level":"FATAL","message":"unrecoverable: disk full on /var/lib/pg/data","service":"db","host":"db-1"}
+
+this is not json at all
+{"broken": true,
+[]
+{"timestamp":"2024-06-15T10:06:00.000Z","level":"INFO","message":"health check ok","service":"api","host":"api-1"}

@@ -51,6 +51,19 @@ export {
   type SlidingWindowOptions,
 } from "./correlation/index.js";
 
+export {
+  openLogFile,
+  parseLogStream,
+  runPipeline,
+  runPipelineFromFile,
+  streamPipelineEvents,
+  streamPipelineIncidents,
+  type PipelineEventOptions,
+  type PipelineFormat,
+  type PipelineOptions,
+  type PipelineResult,
+} from "./pipeline/index.js";
+
 /** Deterministic sequential id factory for tests and batch jobs. */
 export function createSequentialIdFactory(prefix = "evt"): IdFactory {
   let counter = 0;
